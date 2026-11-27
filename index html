@@ -1,0 +1,777 @@
+
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>TOKO.KITA - Belanja Online</title>
+
+<style>
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+    font-family: Arial, sans-serif;
+}
+
+:root {
+    --green: #176b55;
+    --light: #eaf5ef;
+    --dark: #104b3c;
+}
+
+body {
+    background: #f5f7f6;
+    color: #26332e;
+}
+
+header {
+    background: var(--green);
+    color: white;
+    padding: 16px 6%;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 15px;
+    flex-wrap: wrap;
+}
+
+.logo {
+    font-size: 26px;
+    font-weight: 800;
+}
+
+.logo span {
+    color: #a8e6cf;
+}
+
+header button {
+    border: 0;
+    border-radius: 9px;
+    padding: 11px 16px;
+    cursor: pointer;
+    font-weight: bold;
+}
+
+.cart-button {
+    background: white;
+    color: var(--green);
+}
+
+.hero {
+    padding: 52px 6%;
+    text-align: center;
+    color: white;
+    background: linear-gradient(120deg, #176b55, #39a982);
+}
+
+.hero h1 {
+    font-size: clamp(28px, 5vw, 42px);
+    margin-bottom: 12px;
+}
+
+.hero p {
+    margin-bottom: 22px;
+    line-height: 1.6;
+}
+
+.hero a {
+    display: inline-block;
+    background: white;
+    color: var(--green);
+    padding: 12px 22px;
+    border-radius: 9px;
+    text-decoration: none;
+    font-weight: bold;
+}
+
+.controls {
+    max-width: 1150px;
+    margin: 25px auto 10px;
+    padding: 0 18px;
+    display: grid;
+    grid-template-columns: 1fr 220px;
+    gap: 12px;
+}
+
+.controls input,
+.controls select {
+    width: 100%;
+    padding: 13px;
+    border: 1px solid #d9e1dc;
+    border-radius: 10px;
+    background: white;
+    font-size: 15px;
+}
+
+.container {
+    max-width: 1150px;
+    margin: 0 auto;
+    padding: 20px 18px 45px;
+}
+
+.section-title {
+    font-size: 26px;
+    color: var(--green);
+    margin: 10px 0 22px;
+}
+
+.products {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(215px, 1fr));
+    gap: 20px;
+}
+
+.product-card {
+    background: white;
+    border-radius: 13px;
+    overflow: hidden;
+    box-shadow: 0 3px 14px #0000000c;
+    display: flex;
+    flex-direction: column;
+    transition: 0.2s;
+}
+
+.product-card:hover {
+    transform: translateY(-3px);
+}
+
+.product-card img {
+    width: 100%;
+    height: 185px;
+    object-fit: contain;
+    background: white;
+    padding: 10px;
+}
+
+.product-info {
+    padding: 16px;
+    display: flex;
+    flex-direction: column;
+    gap: 9px;
+    flex: 1;
+}
+
+.category {
+    font-size: 12px;
+    color: var(--green);
+    background: var(--light);
+    padding: 5px 9px;
+    border-radius: 20px;
+    width: max-content;
+    text-transform: capitalize;
+}
+
+.product-info h3 {
+    font-size: 18px;
+}
+
+.description {
+    font-size: 13px;
+    color: #68756e;
+    line-height: 1.5;
+    min-height: 39px;
+}
+
+.price {
+    font-size: 19px;
+    color: var(--green);
+    font-weight: bold;
+}
+
+.stock {
+    font-size: 13px;
+    color: #68756e;
+}
+
+.product-info button {
+    margin-top: auto;
+    background: var(--green);
+    color: white;
+    border: 0;
+    padding: 11px;
+    border-radius: 8px;
+    cursor: pointer;
+    font-weight: bold;
+}
+
+.product-info button:disabled {
+    background: #aab6b0;
+    cursor: not-allowed;
+}
+
+.cart-section {
+    max-width: 1150px;
+    margin: 0 auto 45px;
+    background: white;
+    padding: 25px 20px;
+    border-radius: 13px;
+    box-shadow: 0 3px 14px #0000000c;
+}
+
+.cart-section h2 {
+    color: var(--green);
+    margin-bottom: 18px;
+}
+
+.cart-item {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 12px;
+    padding: 13px 0;
+    border-bottom: 1px solid #edf0ee;
+}
+
+.cart-name {
+    font-weight: bold;
+}
+
+.cart-sub {
+    font-size: 13px;
+    color: #68756e;
+    margin-top: 5px;
+}
+
+.cart-actions {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    flex-wrap: wrap;
+}
+
+.cart-actions button {
+    border: 0;
+    border-radius: 6px;
+    padding: 7px 10px;
+    cursor: pointer;
+    background: var(--light);
+    color: var(--green);
+    font-weight: bold;
+}
+
+.cart-actions .remove {
+    background: #ffe9e6;
+    color: #c0392b;
+}
+
+.total {
+    margin-top: 20px;
+    font-size: 21px;
+    font-weight: bold;
+}
+
+.checkout {
+    width: 100%;
+    margin-top: 18px;
+    background: #25d366;
+    color: white;
+    border: 0;
+    padding: 14px;
+    border-radius: 9px;
+    font-size: 16px;
+    font-weight: bold;
+    cursor: pointer;
+}
+
+.empty {
+    color: #7a867f;
+    padding: 12px 0;
+}
+
+footer {
+    background: var(--dark);
+    color: white;
+    text-align: center;
+    padding: 22px;
+    line-height: 1.6;
+}
+
+@media (max-width: 600px) {
+    .controls {
+        grid-template-columns: 1fr;
+    }
+
+    .hero {
+        padding: 38px 18px;
+    }
+
+    .cart-item {
+        align-items: flex-start;
+        flex-direction: column;
+    }
+
+    .cart-section {
+        margin-left: 12px;
+        margin-right: 12px;
+    }
+}
+</style>
+</head>
+
+<body>
+
+<header>
+    <div class="logo">TOKO<span>.KITA</span></div>
+
+    <button class="cart-button" onclick="lihatKeranjang()">
+        🛒 Keranjang (<span id="jumlahKeranjang">0</span>)
+    </button>
+</header>
+
+<section class="hero">
+    <h1>Belanja Mudah di TOKO.KITA</h1>
+    <p>Temukan makanan, minuman, elektronik, dan kebutuhan lainnya.</p>
+    <a href="#produk">Mulai Belanja</a>
+</section>
+
+<div class="controls">
+    <input
+        id="search"
+        type="search"
+        placeholder="Cari nama produk..."
+        oninput="renderProduk()"
+    >
+
+    <select id="category" onchange="renderProduk()">
+        <option value="">Semua kategori</option>
+        <option value="Makanan">Makanan</option>
+        <option value="Minuman">Minuman</option>
+        <option value="Elektronik">Elektronik</option>
+        <option value="Asesoris">Asesoris</option>
+    </select>
+</div>
+
+<main class="container" id="produk">
+    <h2 class="section-title">Produk Kami</h2>
+    <div class="products" id="daftarProduk"></div>
+</main>
+
+<section class="cart-section" id="keranjang">
+    <h2>Keranjang Belanja</h2>
+
+    <div id="isiKeranjang" class="empty">
+        Keranjang masih kosong.
+    </div>
+
+    <div class="total">
+        Total: <span id="total">Rp0</span>
+    </div>
+
+    <button class="checkout" onclick="checkout()">
+        Checkout via WhatsApp
+    </button>
+</section>
+
+<footer>
+    <strong>TOKO.KITA</strong><br>
+    Belanja Mudah dan Nyaman<br>
+    © 2026 TOKO.KITA
+</footer>
+
+<script>
+// URL Google Apps Script Web App (/exec)
+const API_URL = "https://script.google.com/macros/s/AKfycbzIp7rd-lt4AXjNWvUqL50Tn5FwyO0zQxT8FCEJPmoEWcKol0FWJQRd5STnRSiQ4_lg/exec";
+
+// Nomor WhatsApp Admin
+const WA_ADMIN = "6283142121860";
+
+// Data produk
+const produk = [
+{
+id:1,
+nama:"Hamburger",
+kategori:"Makanan",
+harga:300000,
+stok:40,
+gambar:"https://w7.pngwing.com/pngs/739/553/png-transparent-hamburger-veggie-burger-chicken-sandwich-fast-food-hamburger-burger-burger-sandwich-food-recipe-cheeseburger-thumbnail.png",
+deskripsi:"Roti isi daging, sayuran, dan saus yang lezat."
+},
+{
+id:2,
+nama:"Pizza",
+kategori:"Makanan",
+harga:100000,
+stok:50,
+gambar:"https://w7.pngwing.com/pngs/100/921/png-transparent-pizza-hut-italian-cuisine-take-out-restaurant-pizza-pizza-pie-food-pizza-logo-pizza-delivery-thumbnail.png",
+deskripsi:"Makanan berbentuk bundar dengan topping keju dan berbagai bahan."
+},
+{
+id:3,
+nama:"Donat",
+kategori:"Makanan",
+harga:60000,
+stok:60,
+gambar:"https://w7.pngwing.com/pngs/544/640/png-transparent-jelly-doughnut-muffin-breakfast-national-doughnut-day-donut-baked-goods-food-sweetness-thumbnail.png",
+deskripsi:"Kue manis yang lembut dan memiliki berbagai varian rasa."
+},
+{
+id:4,
+nama:"Kue",
+kategori:"Makanan",
+harga:70000,
+stok:30,
+gambar:"https://w7.pngwing.com/pngs/389/409/png-transparent-chocolate-truffle-fudge-cake-dairy-queen-chocolate-cake-cream-baked-goods-food-thumbnail.png",
+deskripsi:"Makanan manis yang cocok untuk camilan atau hidangan penutup."
+},
+{
+id:5,
+nama:"Mie",
+kategori:"Makanan",
+harga:95000,
+stok:40,
+gambar:"https://w7.pngwing.com/pngs/174/17/png-transparent-ramen-instant-noodle-char-siu-japanese-noodles-ramen-miscellaneous-soup-food-thumbnail.png",
+deskripsi:"Makanan berbahan dasar tepung yang praktis dan lezat."
+},
+{
+id:6,
+nama:"Kentang Goreng",
+kategori:"Makanan",
+harga:70000,
+stok:38,
+gambar:"https://w7.pngwing.com/pngs/289/950/png-transparent-french-fries-mashed-potato-barbecue-hash-browns-gourmet-fries-barbecue-food-gourmet-thumbnail.png",
+deskripsi:"Potongan kentang yang digoreng hingga renyah."
+},
+{
+id:7,
+nama:"Es Krim",
+kategori:"Makanan",
+harga:135000,
+stok:36,
+gambar:"https://w7.pngwing.com/pngs/145/440/png-transparent-ice-cream-cake-smoothie-cold-stone-creamery-ice-cream-cup-cream-food-recipe-thumbnail.png",
+deskripsi:"Hidangan dingin dengan rasa manis dan berbagai varian."
+},
+{
+id:9,
+nama:"Sandwich",
+kategori:"Makanan",
+harga:175000,
+stok:32,
+gambar:"https://w7.pngwing.com/pngs/349/485/png-transparent-hamburger-club-sandwich-submarine-sandwich-sandwich-grilled-sandwich-with-vegetables-food-recipe-cheese-sandwich-thumbnail.png",
+deskripsi:"Roti isi daging, telur, sayuran, atau keju."
+},
+{
+id:10,
+nama:"Ayam Goreng",
+kategori:"Makanan",
+harga:195000,
+stok:30,
+gambar:"https://w7.pngwing.com/pngs/439/420/png-transparent-korean-fried-chicken-barbecue-chicken-kfc-delicious-fried-chicken-free-pull-food-free-logo-design-template-recipe-thumbnail.png",
+deskripsi:"Olahan ayam berbumbu yang digoreng hingga matang."
+},
+{
+id:11,
+nama:"Es Boba",
+kategori:"Minuman",
+harga:215000,
+stok:28,
+gambar:"https://w7.pngwing.com/pngs/934/291/png-transparent-hong-kong-style-milk-tea-bubble-tea-pearl-milk-tea-cover-png-material-tea-tumbler-thumbnail.png",
+deskripsi:"Minuman manis dengan tambahan bola tapioka yang kenyal."
+},
+{
+id:12,
+nama:"Kopi",
+kategori:"Minuman",
+harga:235000,
+stok:26,
+gambar:"https://w7.pngwing.com/pngs/146/755/png-transparent-instant-coffee-espresso-latte-cappuccino-coffee-nescafe-gold-jar-food-cafe-coffee-thumbnail.png",
+deskripsi:"Minuman dari biji kopi dengan aroma dan rasa khas."
+},
+{
+id:14,
+nama:"Jus Jeruk",
+kategori:"Minuman",
+harga:275000,
+stok:22,
+gambar:"https://w7.pngwing.com/pngs/396/755/png-transparent-orange-juice-apple-juice-yellow-simple-fruit-juice-decoration-pattern-food-simple-orange-thumbnail.png",
+deskripsi:"Minuman segar yang dibuat dari buah jeruk."
+},
+{
+id:15,
+nama:"Susu",
+kategori:"Minuman",
+harga:295000,
+stok:20,
+gambar:"https://w7.pngwing.com/pngs/849/94/png-transparent-milk-toast-cream-glass-dairy-glass-of-milk-milk-drops-on-clear-drinking-glass-white-food-breakfast-thumbnail.png",
+deskripsi:"Minuman bergizi yang memiliki rasa gurih dan lembut."
+},
+{
+id:16,
+nama:"Handphone",
+kategori:"Elektronik",
+harga:315000,
+stok:18,
+gambar:"https://w7.pngwing.com/pngs/213/59/png-transparent-iphone-igo-navigation-smartphone-mobile-gadget-electronics-mobile-phone-thumbnail.png",
+deskripsi:"Perangkat elektronik untuk komunikasi dan berbagai aktivitas digital."
+},
+{
+id:17,
+nama:"Laptop",
+kategori:"Elektronik",
+harga:335000,
+stok:16,
+gambar:"https://w7.pngwing.com/pngs/540/885/png-transparent-laptop-icon-laptop-gadget-electronics-netbook-thumbnail.png",
+deskripsi:"Komputer portabel untuk bekerja, belajar, dan hiburan."
+},
+{
+id:18,
+nama:"Dompet",
+kategori:"Asesoris",
+harga:355000,
+stok:12,
+gambar:"https://w7.pngwing.com/pngs/260/96/png-transparent-wallet-leather-coin-purse-brand-wallet-service-rectangle-black-thumbnail.png",
+deskripsi:"Aksesori untuk menyimpan uang, kartu, dan dokumen kecil."
+},
+{
+id:19,
+nama:"Tas Ransel",
+kategori:"Asesoris",
+harga:375000,
+stok:10,
+gambar:"https://w7.pngwing.com/pngs/455/880/png-transparent-backpack-egg-molle-cordura-hydration-pack-military-backpack-material-product-instagood-thumbnail.png",
+deskripsi:"Tas yang digunakan di punggung untuk membawa berbagai barang."
+},
+{
+id:20,
+nama:"Lampu",
+kategori:"Asesoris",
+harga:395000,
+stok:66,
+gambar:"https://w7.pngwing.com/pngs/18/165/png-transparent-table-lamp-lamp-table-lamps-lamps-clipping-path-isolated-image-table-lamp-png-transparent-image-transparent-background-isolated-table-lamp-thumbnail.png",
+deskripsi:"Alat penerangan untuk memberikan cahaya di dalam maupun di luar ruangan."
+},
+{
+id:21,
+nama:"Es Teh",
+kategori:"Minuman",
+harga:3000,
+stok:60,
+gambar:"https://w7.pngwing.com/pngs/781/981/png-transparent-glass-of-beverage-with-ice-cubes-long-island-iced-tea-sweet-tea-fizzy-drinks-iced-tea-tea-ice-cream-juice-thumbnail.png",
+deskripsi:"Minuman teh dingin yang menyegarkan."
+},
+{
+id:22,
+nama:"Es Kopi Susu",
+kategori:"Minuman",
+harga:12000,
+stok:30,
+gambar:"https://w7.pngwing.com/pngs/573/560/png-transparent-milktea-bubble-tea-milk-cafe-iced-tea-tribute-tea-pearl-milk-tea-cream-food-frozen-dessert-thumbnail.png",
+deskripsi:"Minuman kopi dengan campuran susu yang nikmat."
+}
+];
+
+let keranjang = [];
+
+function rupiah(angka) {
+    return new Intl.NumberFormat("id-ID", {
+        style: "currency",
+        currency: "IDR",
+        maximumFractionDigits: 0
+    }).format(angka);
+}
+
+// Menampilkan produk
+function renderProduk() {
+    const kata = document.getElementById("search").value.toLowerCase().trim();
+    const kategori = document.getElementById("category").value;
+
+    const hasil = produk.filter(p =>
+        (p.nama.toLowerCase().includes(kata) ||
+         p.kategori.toLowerCase().includes(kata)) &&
+        (!kategori || p.kategori === kategori)
+    );
+
+    const daftar = document.getElementById("daftarProduk");
+    daftar.innerHTML = "";
+
+    if (!hasil.length) {
+        daftar.innerHTML = '<p class="empty">Produk tidak ditemukan.</p>';
+        return;
+    }
+
+    hasil.forEach(item => {
+        const diKeranjang = keranjang.find(k => k.id === item.id)?.jumlah || 0;
+        const sisa = item.stok - diKeranjang;
+
+        daftar.innerHTML += `
+        <article class="product-card">
+            <img src="${item.gambar}"
+                alt="${item.nama}"
+                loading="lazy"
+                onerror="this.onerror=null;this.src='https://placehold.co/500x300?text=Foto+Produk'">
+
+            <div class="product-info">
+                <span class="category">${item.kategori}</span>
+                <h3>${item.nama}</h3>
+                <p class="description">${item.deskripsi}</p>
+                <p class="price">${rupiah(item.harga)}</p>
+                <p class="stock">Stok tersedia: ${sisa}</p>
+
+                <button onclick="tambahKeranjang(${item.id})"
+                    ${sisa <= 0 ? "disabled" : ""}>
+                    ${sisa <= 0 ? "Stok Habis" : "+ Tambah ke Keranjang"}
+                </button>
+            </div>
+        </article>`;
+    });
+}
+
+// Menambah produk ke keranjang
+function tambahKeranjang(id) {
+    const item = produk.find(p => p.id === id);
+    const ada = keranjang.find(k => k.id === id);
+
+    if (!item) return;
+
+    if (ada && ada.jumlah >= item.stok) {
+        alert("Jumlah pembelian sudah mencapai stok tersedia.");
+        return;
+    }
+
+    if (ada) {
+        ada.jumlah++;
+    } else {
+        keranjang.push({
+            id: item.id,
+            jumlah: 1
+        });
+    }
+
+    renderKeranjang();
+    renderProduk();
+}
+
+// Mengubah jumlah produk
+function ubahJumlah(id, perubahan) {
+    const item = produk.find(p => p.id === id);
+    const ada = keranjang.find(k => k.id === id);
+
+    if (!item || !ada) return;
+
+    ada.jumlah += perubahan;
+
+    if (ada.jumlah <= 0) {
+        keranjang = keranjang.filter(k => k.id !== id);
+    }
+
+    if (ada && ada.jumlah > item.stok) {
+        ada.jumlah = item.stok;
+    }
+
+    renderKeranjang();
+    renderProduk();
+}
+
+// Menghapus produk
+function hapusProduk(id) {
+    keranjang = keranjang.filter(k => k.id !== id);
+    renderKeranjang();
+    renderProduk();
+}
+
+// Menampilkan keranjang
+function renderKeranjang() {
+    const isi = document.getElementById("isiKeranjang");
+    const jumlahEl = document.getElementById("jumlahKeranjang");
+    const totalEl = document.getElementById("total");
+
+    isi.innerHTML = "";
+
+    let total = 0;
+    let jumlah = 0;
+
+    if (!keranjang.length) {
+        isi.innerHTML = '<p class="empty">Keranjang masih kosong.</p>';
+    }
+
+    keranjang.forEach(k => {
+        const item = produk.find(p => p.id === k.id);
+
+        if (!item) return;
+
+        const subtotal = item.harga * k.jumlah;
+
+        total += subtotal;
+        jumlah += k.jumlah;
+
+        isi.innerHTML += `
+        <div class="cart-item">
+            <div>
+                <div class="cart-name">${item.nama}</div>
+                <div class="cart-sub">
+                    ${rupiah(item.harga)} × ${k.jumlah}
+                    = ${rupiah(subtotal)}
+                </div>
+            </div>
+
+            <div class="cart-actions">
+                <button onclick="ubahJumlah(${k.id},-1)">−</button>
+                <strong>${k.jumlah}</strong>
+                <button onclick="ubahJumlah(${k.id},1)"
+                    ${k.jumlah >= item.stok ? "disabled" : ""}>+</button>
+                <button class="remove" onclick="hapusProduk(${k.id})">
+                    Hapus
+                </button>
+            </div>
+        </div>`;
+    });
+
+    jumlahEl.textContent = jumlah;
+    totalEl.textContent = rupiah(total);
+}
+
+// Scroll ke keranjang
+function lihatKeranjang() {
+    document.getElementById("keranjang").scrollIntoView({
+        behavior: "smooth"
+    });
+}
+
+// Checkout WhatsApp
+function checkout() {
+    if (!keranjang.length) {
+        alert("Keranjang masih kosong!");
+        return;
+    }
+
+    let total = 0;
+    let pesan = "Halo, saya ingin memesan produk berikut:\n\n";
+
+    keranjang.forEach(k => {
+        const item = produk.find(p => p.id === k.id);
+
+        if (!item) return;
+
+        const subtotal = item.harga * k.jumlah;
+        total += subtotal;
+
+        pesan += `${item.nama} - ${k.jumlah} x ${rupiah(item.harga)} = ${rupiah(subtotal)}\n`;
+    });
+
+    pesan += `\nTotal: ${rupiah(total)}\n\nTerima kasih.`;
+
+    const nomor = WA_ADMIN.replace(/\D/g, "");
+
+    if (!nomor || nomor === "6283142121860") {
+        const lanjut = confirm(
+            "Nomor WhatsApp masih contoh 6281234567890. Tetap lanjut?"
+        );
+
+        if (!lanjut) return;
+    }
+
+    const url = `https://wa.me/${nomor}?text=${encodeURIComponent(pesan)}`;
+
+    window.open(url, "_blank");
+}
+
+// API_URL disiapkan untuk integrasi Google Apps Script.
+// Endpoint belum dipanggil karena perlu disesuaikan
+// dengan format API Apps Script milik toko.
+
+renderProduk();
+renderKeranjang();
+</script>
+
+</body>
+</html>
